@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Benjamin Khaki — Email Marketing & Design</title>
+  <meta name="description" content="A clean, modern dark portfolio/service page with a blue accent." />
+
+  <style>
+    :root{
+      --bg:#141414;
+      --card:#1b1b1b;
+      --card2:#171717;
+      --text:#f3f4f6;
+      --muted:#a7a7a7;
+      --line:rgba(255,255,255,.08);
+      --blue:#3b82f6;      /* clean blue */
+      --blue2:#60a5fa;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius:18px;
+      --radius2:22px;
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1100px 700px at 10% 10%, rgba(59,130,246,.14), transparent 55%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(96,165,250,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 84px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(20,20,20,.86), rgba(20,20,20,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{max-width:var(--max); margin:0 auto; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:650; letter-spacing:.2px}
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--blue2), var(--blue));
+      box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+    }
+    .links{display:flex; align-items:center; gap:14px; color:var(--muted); font-size:14px}
+    .links a{padding:8px 10px; border-radius:10px}
+    .links a:hover{background:rgba(255,255,255,.04); color:var(--text)}
+    .cta{display:flex; align-items:center; gap:10px;}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      color:var(--text);
+      font-weight:600;
+      font-size:14px;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.14)}
+    .btn-primary{
+      border-color:rgba(59,130,246,.35);
+      background: linear-gradient(180deg, rgba(59,130,246,.20), rgba(59,130,246,.10));
+      box-shadow: 0 10px 30px rgba(59,130,246,.18);
+    }
+    .btn-primary:hover{border-color:rgba(59,130,246,.55)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(59,130,246,.28);
+      background: rgba(59,130,246,.10);
+      color: var(--blue2);
+      font-weight:650;
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+
+    /* HERO */
+    .hero{
+      padding:56px 0 28px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr; padding-top:34px}
+      .links{display:none}
+    }
+
+    .hero-card{
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      box-shadow: var(--shadow);
+      padding:26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(700px 300px at 20% 0%, rgba(59,130,246,.18), transparent 55%);
+      pointer-events:none;
+    }
+    .hero h1{
+      margin:14px 0 10px;
+      font-size: clamp(32px, 4.4vw, 56px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size: clamp(15px, 1.5vw, 18px);
+      max-width: 1440px;
+    }
+    .hero-actions{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top:18px;
+    }
+    .mini{
+      margin-top:16px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .mini span{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .spark{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--blue);
+      box-shadow: 0 0 0 4px rgba(59,130,246,.14);
+    }
+
+    /* SIDE CARD */
+    .side{
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(27,27,27,.95), rgba(23,23,23,.95));
+      box-shadow: var(--shadow);
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      border-radius:16px;
+      padding:14px;
+    }
+    .stat .k{color:var(--muted); font-size:12px; margin-bottom:8px}
+    .stat .v{font-weight:750; font-size:18px; letter-spacing:.1px}
+    .bar{
+      margin-top:10px;
+      height:10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block; height:100%;
+      width:72%;
+      background: linear-gradient(90deg, rgba(59,130,246,.65), rgba(96,165,250,.85));
+    }
+
+    /* SECTIONS */
+    .section{margin-top:120px}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap: 24px;
+      margin: 0 0 14px;
+    }
+    .section h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:-.3px;
+    }
+    .section p.lead{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 70ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      grid-column: span 4;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      padding:16px;
+      min-height: 160px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(59,130,246,.25); background: rgba(59,130,246,.06)}
+    .card h3{margin:10px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13px}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      color: var(--muted);
+      font-size:12px;
+      width:max-content;
+    }
+    .tag b{color:var(--text); font-weight:650}
+    .ic{
+      width:36px; height:36px;
+      border-radius:12px;
+      border:1px solid rgba(59,130,246,.25);
+      background: rgba(59,130,246,.10);
+      display:grid; place-items:center;
+      color: var(--blue2);
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    @media (max-width: 900px){
+      .card{grid-column: span 12}
+    }
+
+    /* CONTACT */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){
+      .contact{grid-template-columns:1fr}
+    }
+    .form{
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.02);
+      padding:18px;
+    }
+    label{display:block; font-size:12px; color:var(--muted); margin:10px 0 6px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus{border-color:rgba(59,130,246,.45); box-shadow: 0 0 0 4px rgba(59,130,246,.12)}
+    textarea{min-height:110px; resize: vertical}
+    .foot{
+      margin-top:28px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+      color: var(--muted);
+      font-size:13px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .toplink{color: var(--blue2)}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Benjamin Shotola</span>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn" href="#work">View work</a>
+        <a class="btn btn-primary" href="#contact">Book a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-card">
+        <span class="pill">Email marketing • Automations • Strategy</span>
+        <h1>Build emails people actually read and click.</h1>
+        <p>
+          I help brands turn email into a revenue channel with clean design, sharp copy, and campaign systems that scale.
+          No noise. Just results.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Let’s work together</a>
+          <a class="btn" href="#services">See services</a>
+          <a class="btn" href="#work">Case studies</a>
+        </div>
+
+        <div class="mini" aria-label="Highlights">
+          <span><i class="spark" aria-hidden="true"></i> Campaigns & flows</span>
+          <span><i class="spark" aria-hidden="true"></i> Audit → strategy → execution</span>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Quick stats">
+        <div class="stat">
+          <div class="k">Typical deliverables</div>
+          <div class="v">Flows, campaigns, templates</div>
+          <div class="bar" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="stat">
+          <div class="k">Focus</div>
+          <div class="v">Clarity + conversion</div>
+        </div>
+        <div class="stat">
+          <div class="k">Availability</div>
+          <div class="v">Open for projects</div>
+        </div>
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn" href="#about">Learn more</a>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section" aria-label="Services">
+      <div class="section-head">
+        <div>
+          <h2>Services</h2>
+          <p class="lead">Clean execution, simple process, measurable outcomes.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="ic">01</div>
+          <h3>Email Audit + Strategy</h3>
+          <p style="margin-top: 12px;">Spot leaks, tighten messaging, and map a plan for flows/campaigns that convert.</p>
+          <div class="meta" style="margin-top: 12px;">
+            <span class="chip">Deliverable: roadmap</span>
+            <span class="chip">KPIs + benchmarks</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ic">02</div>
+          <h3>Flows (Automations)</h3>
+          <p style="margin-top: 12px;">Welcome, abandon cart, winback, post-purchase — built to feel personal and drive revenue.</p>
+          <div class="meta" style="margin-top: 12px;">
+            <span class="chip">Klaviyo / Mailchimp</span>
+            <span class="chip">Copy + design</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ic">03</div>
+          <h3>Campaign Design</h3>
+          <p style="margin-top: 12px;">Scroll-stopping layouts with clear hierarchy, mobile-first spacing, and strong CTAs.</p>
+          <div class="meta" style="margin-top: 12px;">
+            <span class="chip">Reusable modules</span>
+            <span class="chip">A/B test ideas</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-label="About">
+      <div class="section-head">
+        <div>
+          <h2>About</h2>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" style="grid-column: span 7;">
+          <h3>What I do</h3>
+          <p>
+            I combine email strategy, clean design, and conversion-minded messaging to help brands
+            grow revenue without relying on algorithms.
+          </p>
+          <div class="meta" style="margin-top:10px">
+            <span class="chip">Lifecycle strategy</span>
+            <span class="chip">Template systems</span>
+            <span class="chip">Performance mindset</span>
+          </div>
+        </article>
+
+        <article class="card" style="grid-column: span 5;">
+          <h3>Tools</h3>
+          <div class="meta" style="margin-top:10px">
+            <span class="chip">Klaviyo</span>
+            <span class="chip">Mailchimp</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Notion</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" aria-label="Contact">
+      <div class="section-head">
+        <div>
+          <h2>Let’s talk</h2>
+          <p class="lead">Drop a message and I’ll reply with next steps.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="form">
+          <form onsubmit="return handleSubmit(event)">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required />
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+
+            <label for="msg">Message</label>
+            <textarea id="msg" name="msg" placeholder="What do you need help with?" required></textarea>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn btn-primary" type="submit">Send message</button>
+              <a class="btn" href="#" id="mailtoLink">Or email directly</a>
+            </div>
+
+            <p id="status" style="margin:12px 0 0; color:var(--muted); font-size:13px;"></p>
+          </form>
+        </div>
+
+        <div class="form">
+          <h3 style="margin:0 0 8px;">Quick links</h3>
+          <p style="margin:0; color:var(--muted); font-size:13px;">
+            Replace with real socials and booking link.
+          </p>
+
+          <div class="grid" style="margin-top:14px;">
+            <a class="card" style="grid-column: span 12;" href="https://nestuge.me/technicalben" target="_blank" rel="noopener">
+              <div class="tag"><b>Booking</b> • 15 min call</div>
+              <h3>Schedule a Call</h3>
+              <p>Book directly and let’s discuss your project.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>© <span id="year"></span> Benjamin Shotola. All rights reserved.</span>
+        <a class="toplink" href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const EMAIL = "hello@yourdomain.com";
+    const mailto = document.getElementById("mailtoLink");
+    mailto.href = `mailto:${EMAIL}?subject=Project%20Inquiry&body=Hi%20Benjamin,%0A%0AI'd%20love%20to%20work%20with%20you.%0A%0AProject%20details:%20...`;
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const status = document.getElementById("status");
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+
+      const subject = encodeURIComponent("Project Inquiry");
+      const body = encodeURIComponent(`Hi Benjamin,\n\nMy name is ${name}.\nEmail: ${email}\n\nMessage:\n${msg}\n\nThanks!`);
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+
+      status.textContent = "Opening your email app… If nothing happens, tap “Or email directly”.";
+      return false;
+    }
+  </script>
+</body>
+</html>
